@@ -14,7 +14,7 @@ import {
   type Anchor,
   type CsRegion,
   type OrgsFile,
-} from "../src/lib/region";
+} from "../src/lib/region-schema";
 
 export interface AssetsBinding {
   fetch(request: Request): Promise<Response>;
@@ -321,10 +321,14 @@ export function buildServer(data: McpOpenData): McpServer {
           id: a.id,
           name: a.name,
           city: a.city,
-          distanceMiles: Number(haversineMiles(lat, lon, a.location.lat, a.location.lon).toFixed(2)),
+          distanceMiles: haversineMiles(lat, lon, a.location.lat, a.location.lon),
         }))
         .sort((a, b) => a.distanceMiles - b.distanceMiles)
-        .slice(0, limit ?? 3);
+        .slice(0, limit ?? 3)
+        .map((anchor) => ({
+          ...anchor,
+          distanceMiles: Number(anchor.distanceMiles.toFixed(2)),
+        }));
       return jsonText({
         region: REGION_ID,
         point: { lat, lon },

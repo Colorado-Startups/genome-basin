@@ -1,15 +1,23 @@
-import type { Anchor, MapLoop } from "./region";
+import type { Anchor, MapLoop } from "./region-schema";
 
 export interface ProjectedPoint {
   x: number;
   y: number;
 }
 
+export interface CorridorAnchorMarker {
+  anchor: Anchor;
+  x: number;
+  y: number;
+  labelX: number;
+  labelY: number;
+}
+
 export interface CorridorSvgData {
   width: number;
   height: number;
   polygonPoints: string;
-  anchors: Array<{ anchor: Anchor; x: number; y: number }>;
+  anchors: CorridorAnchorMarker[];
   cities: Array<{ name: string; kind: "core" | "nearby"; x: number; y: number }>;
   bounds: { minLon: number; maxLon: number; minLat: number; maxLat: number };
 }
@@ -38,6 +46,46 @@ export function haversineMiles(lat1: number, lon1: number, lat2: number, lon2: n
     Math.sin(dLat / 2) ** 2 +
     Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+const BADGE_MIN_SPACING = 22;
+
+/** Spread badge positions deterministically when nearby anchors cluster tightly (for example Aurora campus). */
+function deconflictBadges(
+  rawMarkers: Array<{ anchor: Anchor; x: number; y: number }>,
+  width: number,
+  height: number,
+  pad: number,
+): CorridorAnchorMarker[] {
+  const placed: CorridorAnchorMarker[] = [];
+
+  for (const item of rawMarkers) {
+    let lx = item.x;
+    let ly = item.y;
+    const collides = (cx: number, cy: number) =>
+      placed.some((other) => Math.hypot(cx - other.labelX, cy - other.labelY) < BADGE_MIN_SPACING);
+
+    if (collides(lx, ly)) {
+      let found = false;
+      for (let radius = 24; radius <= 78 && !found; radius += 14) {
+        for (let step = 0; step < 12; step++) {
+          const angle = (-Math.PI / 2) + (step * Math.PI * 2) / 12;
+          const cx = Number(Math.min(width - pad + 14, Math.max(pad - 14, item.x + Math.cos(angle) * radius)).toFixed(1));
+          const cy = Number(Math.min(height - pad + 14, Math.max(pad - 14, item.y + Math.sin(angle) * radius)).toFixed(1));
+          if (!collides(cx, cy)) {
+            lx = cx;
+            ly = cy;
+            found = true;
+            break;
+          }
+        }
+      }
+    }
+
+    placed.push({ anchor: item.anchor, x: item.x, y: item.y, labelX: lx, labelY: ly });
+  }
+
+  return placed;
 }
 
 /** Project the Genome Basin polygon loop, cities, and 9 anchors onto a crisp SVG viewBox. */
@@ -80,10 +128,11 @@ export function projectCorridorMap(
     })
     .join(" ");
 
-  const projectedAnchors = anchors.map((anchor) => ({
+  const projectedRaw = anchors.map((anchor) => ({
     anchor,
     ...project(anchor.location.lon, anchor.location.lat),
   }));
+  const projectedAnchors = deconflictBadges(projectedRaw, width, height, pad);
 
   const coreSet = new Set(coreCities.map((c) => c.toLowerCase()));
   const allCityPoints = [...mapLoop.properties.cityPoints, ...mapLoop.properties.townPoints];

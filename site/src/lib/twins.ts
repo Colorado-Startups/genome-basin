@@ -116,7 +116,9 @@ export function buildTwins(): Map<string, string> {
     "",
     "## Startups",
     "",
-    orgs.honestyNotice,
+    ...(orgs.startups.length > 0
+      ? orgs.startups.map((s) => `- [${s.name}](${s.url})${s.city ? ` (${s.city})` : ""}${s.summary ? `: ${s.summary}` : ""}`)
+      : [orgs.honestyNotice]),
     "",
     `- Submit a startup: ${orgs.nominateUrls.submit}`,
     `- Nominate on Leaderboard: ${orgs.nominateUrls.leaderboard}`,

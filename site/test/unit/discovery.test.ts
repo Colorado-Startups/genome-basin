@@ -82,6 +82,22 @@ describe("Discovery files, wrangler.jsonc, headers, and zero dashes", () => {
     expect(twins.get("/ai/index.md")).toContain("agy mcp add --type http genome-basin https://genomebasin.co/mcp");
   });
 
+  it("keeps worker/mcp.ts and its local import graph free of node:fs and region.ts", () => {
+    const workerSrc = readFileSync(resolve(SITE_ROOT, "worker/mcp.ts"), "utf8");
+    const schemaSrc = readFileSync(resolve(SITE_ROOT, "src/lib/region-schema.ts"), "utf8");
+    const mapSrc = readFileSync(resolve(SITE_ROOT, "src/lib/map.ts"), "utf8");
+
+    expect(workerSrc).not.toMatch(/from\s+["'][^"']*\/region["']/);
+    expect(workerSrc).not.toMatch(/from\s+["'][^"']*\/data["']/);
+    for (const [name, src] of [
+      ["worker/mcp.ts", workerSrc],
+      ["src/lib/region-schema.ts", schemaSrc],
+      ["src/lib/map.ts", mapSrc],
+    ] as const) {
+      expect(src, `${name} must not import node:*`).not.toMatch(/["']node:/);
+    }
+  });
+
   it("contains zero em dashes or en dashes across data, site source, and workflows", () => {
     const files = [
       ...walkFiles(DATA_DIR, new Set([".json"])),

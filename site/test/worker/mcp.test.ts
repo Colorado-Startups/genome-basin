@@ -155,6 +155,11 @@ describe("Stateless Streamable HTTP /mcp Worker", () => {
     expect(point.payload.insideLoop).toBe(true);
     expect((point.payload.nearestAnchors as unknown[]).length).toBe(3);
 
+    const tieBreaker = await call("check_corridor_point", { lat: 39.746322, lon: -104.839504, limit: 1 });
+    expect((tieBreaker.payload.nearestAnchors as Array<{ id: string }>)[0]?.id).toBe(
+      "fitzsimons-innovation-community",
+    );
+
     const sources = await call("get_sources");
     expect((sources.payload.anchorSources as unknown[]).length).toBe(9);
 

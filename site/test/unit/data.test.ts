@@ -84,6 +84,15 @@ describe("Genome Basin data and dynamic cs-regions.json model", () => {
     expect(svg.anchors).toHaveLength(9);
     expect(svg.polygonPoints.split(" ").length).toBeGreaterThan(20);
 
+    for (let i = 0; i < svg.anchors.length; i++) {
+      for (let j = i + 1; j < svg.anchors.length; j++) {
+        const a = svg.anchors[i]!;
+        const b = svg.anchors[j]!;
+        const gap = Math.hypot(a.labelX - b.labelX, a.labelY - b.labelY);
+        expect(gap, `Overlapping map pins ${a.anchor.id} and ${b.anchor.id}`).toBeGreaterThanOrEqual(18);
+      }
+    }
+
     const ring = model.mapLoop.geometry.coordinates[0]!;
     // Fitzsimons Innovation Community and CU Innovations sit inside the 82 sq mi corridor polygon.
     expect(insideRing([-104.840847, 39.747813], ring)).toBe(true);

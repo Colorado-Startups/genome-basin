@@ -1,8 +1,8 @@
 # Genome Basin
 
-<img src="https://raw.githubusercontent.com/Colorado-Startups/brand/v5.0.0-rc.2/dist/crests/genome-basin-512.png" alt="Genome Basin crest" width="72">
+<img src="https://raw.githubusercontent.com/Colorado-Startups/brand/v5.0.0-rc.3/dist/crests/genome-basin-512.png" alt="Genome Basin crest" width="72">
 
-The [Colorado Startups](https://coloradostartups.org) region spanning Fitzsimons Innovation Community and CU Anschutz west toward central Denver. Core cities are **Glendale** and **Cherry Hills Village**, with **Aurora**, **Sheridan**, and **Commerce City** nearby.
+The [Colorado Startups](https://coloradostartups.org) region spanning Fitzsimons Innovation Community and CU Anschutz in central Aurora west toward Denver. Core cities are **Aurora**, **Glendale**, and **Cherry Hills Village**, with **Sheridan** and **Commerce City** nearby.
 
 [![Map of Genome Basin](https://coloradostartups.org/maps/genome-basin.svg)](https://coloradostartups.org/regions/genome-basin/)
 
@@ -14,8 +14,8 @@ The [Colorado Startups](https://coloradostartups.org) region spanning Fitzsimons
 | MCP endpoint | [`genomebasin.co/mcp`](https://genomebasin.co/mcp) |
 | Project board | [Board #24](https://github.com/orgs/Colorado-Startups/projects/24) |
 | Region directory | [coloradostartups.org/regions/genome-basin/](https://coloradostartups.org/regions/genome-basin/) |
-| Footprint | 80 sq mi / 0.84x Silicon Valley |
-| Core cities | Glendale, Cherry Hills Village (nearby: Aurora, Sheridan, Commerce City) |
+| Footprint | 82 sq mi / 0.86x Silicon Valley |
+| Core cities | Aurora, Glendale, Cherry Hills Village (nearby: Sheridan, Commerce City) |
 | Anchor corridor | Fitzsimons Innovation Community / CU Anschutz west toward central Denver |
 | License | [CC0-1.0](LICENSE) |
 
