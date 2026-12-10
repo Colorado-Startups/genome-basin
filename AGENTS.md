@@ -5,7 +5,7 @@ Instructions for every coding agent in `Colorado-Startups/genome-basin`. They bi
 | Topic | Rule |
 | --- | --- |
 | What this repo is | The [Colorado Startups](https://coloradostartups.org) region for Fitzsimons Innovation Community and CU Anschutz west toward central Denver, and the source for `genomebasin.co` (`biosciencebasin.co` 301-redirects here) |
-| Geography | Core cities: `Aurora`, `Glendale`, and `Cherry Hills Village`. Nearby: `Sheridan`, `Commerce City`. Footprint: `89 sq mi / 0.94x Silicon Valley` |
+| Geography | Core cities: `Aurora`, `Glendale`, and `Cherry Hills Village`. Nearby: `Sheridan`, `Commerce City`. Footprint: `76 sq mi / 0.8x Silicon Valley` |
 | Next work | [Project Board #24](https://github.com/orgs/Colorado-Startups/projects/24) |
 | Visual palette | Light-only Prism `#14DFE0` accent and `#001970` navy floor |
 | Shipping and DCO | Branch off `origin/main`, commit with `git commit -s` (DCO sign-off), push your branch, and open a pull request. Never push to `main` |
