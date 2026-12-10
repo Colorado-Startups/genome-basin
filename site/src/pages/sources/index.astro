@@ -1,0 +1,58 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getRegionModel } from "../../lib/region";
+
+const { region, anchorsData, orgsData, mapLoop } = getRegionModel();
+---
+<Base
+  title="Sources | Genome Basin"
+  description="Primary sources, read dates, sync feeds, and honesty policy behind genomebasin.co."
+>
+  <h1>Sources and verification</h1>
+  <p>
+    Every region count, boundary measurement, and institutional anchor on <code>genomebasin.co</code> is backed by a verified primary source and explicit read date.
+  </p>
+
+  <section class="section-block panel panel--tint" aria-labelledby="honesty-policy-title">
+    <h2 id="honesty-policy-title">Honesty policy for startup counts</h2>
+    <p>{orgsData.honestyNotice}</p>
+    <p>
+      Upstream region feed: <a href="https://coloradostartups.org/data/regions.json">coloradostartups.org/data/regions.json</a> (synced via <code>.github/workflows/sync-cs-data.yml</code> into <code>data/cs-regions.json</code>, latest snapshot <code>{region.activity.asOf}</code>).
+    </p>
+  </section>
+
+  <section class="section-block" aria-labelledby="ledger-title">
+    <h2 id="ledger-title">Verified anchor source ledger</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Anchor</th>
+            <th scope="col">Fact</th>
+            <th scope="col">Primary Source</th>
+            <th scope="col">Read Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {anchorsData.anchors.map((anchor) => (
+            <tr>
+              <td><a href={anchor.url} rel="noopener">{anchor.name}</a></td>
+              <td>{anchor.fact.text}</td>
+              <td><a href={anchor.fact.sourceUrl} rel="noopener">{anchor.fact.sourceTitle}</a></td>
+              <td>{anchor.fact.read}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section-block" aria-labelledby="geo-brand-title">
+    <h2 id="geo-brand-title">Geography and Brand references</h2>
+    <ul>
+      <li><strong>Boundary polygon:</strong> {mapLoop.properties.method} ({mapLoop.properties.area_sq_mi} sq mi, {mapLoop.properties.span_mi} mi span).</li>
+      <li><strong>Brand system:</strong> Colorado Startups Brand v5.0.0-rc.3 (light-only Hanging Lake <code>#14DFE0</code> accent on <code>#001970</code> navy floor).</li>
+      <li><strong>Open data endpoints:</strong> <a href="/data/cs-regions.json">/data/cs-regions.json</a>, <a href="/data/anchors.json">/data/anchors.json</a>, <a href="/data/orgs.json">/data/orgs.json</a>, <a href="/data/index.json">/data/index.json</a>.</li>
+    </ul>
+  </section>
+</Base>

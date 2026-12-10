@@ -1,0 +1,123 @@
+---
+import Base from "../layouts/Base.astro";
+import StartupsEmptyState from "../components/StartupsEmptyState.astro";
+import { ANCHOR_KIND_LABELS, CORRIDOR_LABEL, LEGACY_DOMAIN, SITE_URL, getRegionModel } from "../lib/region";
+
+const model = getRegionModel();
+const { region, anchorsData, orgsData, rankBadge, footprintLine } = model;
+
+const jsonld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    name: region.name,
+    url: SITE_URL,
+    description: region.summary,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: "Genome Basin Open Data",
+    url: `${SITE_URL}/data/index.json`,
+    license: "https://creativecommons.org/publicdomain/zero/1.0/",
+  },
+];
+---
+<Base
+  title="Genome Basin | Colorado Life Sciences & Genomics Corridor"
+  description={region.summary}
+  jsonld={jsonld}
+>
+  <section class="hero-band" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div>
+        <div class="badge-row">
+          <span class="badge" data-rank-badge>{rankBadge}</span>
+          <span class="badge badge--outline">{CORRIDOR_LABEL}</span>
+          <span class="badge badge--outline" data-footprint>{footprintLine}</span>
+        </div>
+        <h1 id="hero-title">Genome Basin</h1>
+        <p>{region.summary}</p>
+        <p>
+          <strong>Core cities:</strong> {region.cities.join(", ")}.{" "}
+          <strong>Nearby:</strong> {region.nearby.join(", ")}.{" "}
+          Legacy domain <code>{LEGACY_DOMAIN}</code> redirects here (301).
+        </p>
+        <div class="btn-row">
+          <a class="button" href="/directory/">Explore 9 verified anchors</a>
+          <a class="button button--secondary" href="/map/">View corridor map</a>
+          <a class="button button--secondary" href="/ai/">Connect your AI (/mcp)</a>
+        </div>
+      </div>
+      <div>
+        <img
+          class="hero-art"
+          src="/art/region-genome-basin.jpg"
+          width="640"
+          height="320"
+          alt="Plains east of Denver at dawn with glowing glass gardens representing Genome Basin"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" aria-labelledby="counts-title">
+    <h2 id="counts-title">Colorado Startups activity snapshot</h2>
+    <p class="meta">
+      Dynamic counts from <code>data/cs-regions.json</code> (as of {region.activity.asOf}, score {region.activity.score} pts, {region.activity.formula}).
+    </p>
+    <dl class="stat-grid" data-four-way-counts>
+      <div class="stat-card">
+        <dt>Startups</dt>
+        <dd data-count="startups">{region.counts.startups}</dd>
+      </div>
+      <div class="stat-card">
+        <dt>Investors</dt>
+        <dd data-count="investors">{region.counts.investors}</dd>
+      </div>
+      <div class="stat-card">
+        <dt>Upcoming Events</dt>
+        <dd data-count="events">{region.counts.events}</dd>
+      </div>
+      <div class="stat-card">
+        <dt>Non-Investor Resources</dt>
+        <dd data-count="resources">{region.counts.resources}</dd>
+      </div>
+    </dl>
+  </section>
+
+  <StartupsEmptyState
+    startupsCount={region.counts.startups}
+    startups={orgsData.startups}
+    submitUrl={orgsData.nominateUrls.submit}
+    leaderboardUrl={orgsData.nominateUrls.leaderboard}
+  />
+
+  <section class="section-block" aria-labelledby="anchors-title">
+    <h2 id="anchors-title">Verified life sciences &amp; clinical anchors ({anchorsData.anchors.length})</h2>
+    <p>
+      Institutional campuses, biomanufacturing facilities, tech transfer offices, and health systems anchoring the corridor from Fitzsimons and CU Anschutz west toward central Denver.
+    </p>
+    <ul class="card-grid" role="list">
+      {anchorsData.anchors.map((anchor) => (
+        <li class="panel">
+          <p class="badge badge--ink">{ANCHOR_KIND_LABELS[anchor.kind]}</p>
+          <h3><a href={anchor.url} rel="noopener">{anchor.name}</a></h3>
+          <p class="meta">{anchor.city} | {anchor.area}</p>
+          <p>{anchor.summary}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="panel panel--tint" aria-labelledby="data-ai-title">
+    <h2 id="data-ai-title">Open data and keyless MCP server</h2>
+    <p>
+      Every figure on this site is mirrored in CC0 JSON files under <a href="/data/index.json">/data/index.json</a> and served via our stateless Streamable HTTP MCP server at <code>/mcp</code>.
+    </p>
+    <div class="btn-row">
+      <a class="button" href="/ai/">Connect AI clients</a>
+      <a class="button button--secondary" href="/sources/">Inspect source ledger</a>
+    </div>
+  </section>
+</Base>

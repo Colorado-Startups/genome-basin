@@ -1,0 +1,43 @@
+---
+import type { Startup } from "../lib/region-schema";
+
+export interface Props {
+  startupsCount: number;
+  startups: readonly Startup[];
+  submitUrl: string;
+  leaderboardUrl: string;
+}
+
+const { startupsCount, startups, submitUrl, leaderboardUrl } = Astro.props;
+---
+{startups.length > 0 ? (
+  <section class="section-block" aria-labelledby="startups-list-title" data-startups-list>
+    <h2 id="startups-list-title">Verified startups ({startups.length})</h2>
+    <ul class="card-grid" role="list">
+      {startups.map((startup) => (
+        <li class="panel">
+          <h3><a href={startup.url} rel="noopener">{startup.name}</a></h3>
+          {startup.city && <p class="meta">{startup.city}</p>}
+          {startup.summary && <p>{startup.summary}</p>}
+        </li>
+      ))}
+    </ul>
+    <div class="btn-row">
+      <a class="button" href={submitUrl}>Submit a Genome Basin startup</a>
+      <a class="button button--secondary" href={leaderboardUrl}>Nominate on Leaderboard</a>
+    </div>
+  </section>
+) : (
+  <section class="empty-state" aria-labelledby="startups-empty-title" data-startups-empty>
+    <h2 id="startups-empty-title">{startupsCount} verified startups listed yet</h2>
+    <p>
+      Genome Basin currently has <strong>{startupsCount}</strong> verified startups in the{" "}
+      <a href="https://coloradostartups.org/regions/genome-basin/">Colorado Startups</a>{" "}
+      registry. We never invent or pad startup listings. Verified founders and companies appear here automatically after upstream review.
+    </p>
+    <div class="btn-row">
+      <a class="button" href={submitUrl}>Submit a Genome Basin startup</a>
+      <a class="button button--secondary" href={leaderboardUrl}>Nominate on Leaderboard</a>
+    </div>
+  </section>
+)}

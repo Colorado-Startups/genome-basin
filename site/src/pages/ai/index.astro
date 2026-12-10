@@ -1,0 +1,118 @@
+---
+import Base from "../../layouts/Base.astro";
+import { AI_CLIENTS, MCP_ENDPOINT, MCP_TOOLS } from "../../lib/ai";
+import { SITE_URL, getRegionModel } from "../../lib/region";
+
+const { region } = getRegionModel();
+
+const jsonld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "DataCatalog",
+    name: "Genome Basin Open Data and MCP",
+    description: "Read-only open data and keyless Streamable HTTP MCP server for Genome Basin.",
+    url: `${SITE_URL}/data/index.json`,
+    dateModified: region.activity.asOf,
+    license: "https://creativecommons.org/publicdomain/zero/1.0/",
+  },
+];
+---
+<Base
+  title="Use with AI | Genome Basin"
+  description="Connect Antigravity, Claude, Claude Code, OpenCode, Gemini CLI, Devin, or Zed to the keyless Genome Basin MCP server (10 read-only tools)."
+  jsonld={jsonld}
+>
+  <section class="hero-band" aria-labelledby="ai-title">
+    <div class="badge-row">
+      <span class="badge">Free</span>
+      <span class="badge badge--outline">No API key</span>
+      <span class="badge badge--outline">Read-only</span>
+      <span class="badge badge--outline">{MCP_TOOLS.length} MCP tools</span>
+    </div>
+    <h1 id="ai-title">Use Genome Basin with AI</h1>
+    <p>
+      Connect any MCP-compatible assistant to our stateless 2026 Streamable HTTP endpoint. Every tool reads the verified CC0 open data directly.
+    </p>
+    <pre class="code-block" style="color:#001970;"><code id="mcp-endpoint">{MCP_ENDPOINT}</code></pre>
+    <div class="btn-row">
+      <button type="button" class="button" data-copy="mcp-endpoint">Copy MCP URL</button>
+      <a class="button button--secondary" href="/llms.txt">Read llms.txt</a>
+      <a class="button button--secondary" href="/.well-known/mcp/server-card.json">Server Card (SEP-2127)</a>
+    </div>
+  </section>
+
+  <section class="section-block" aria-labelledby="clients-title">
+    <h2 id="clients-title">Connect in {AI_CLIENTS.length} AI apps</h2>
+    <ul class="card-grid" role="list">
+      {AI_CLIENTS.map((client) => (
+        <li class="panel" data-client={client.id}>
+          <p class="badge badge--ink">{client.effort}</p>
+          <h3>{client.name}</h3>
+          {client.command && (
+            <div>
+              <pre class="code-block"><code id={`cmd-${client.id}`}>{client.command}</code></pre>
+              <button type="button" class="button button--secondary" data-copy={`cmd-${client.id}`}>
+                Copy command
+              </button>
+            </div>
+          )}
+          {client.steps && (
+            <ol>
+              {client.steps.map((step) => (
+                <li>{step}</li>
+              ))}
+            </ol>
+          )}
+          {client.configJson && (
+            <details style="margin-top:0.75rem;">
+              <summary>Config ({client.configPath})</summary>
+              <pre class="code-block" style="margin-top:0.5rem;"><code id={`cfg-${client.id}`}>{client.configJson}</code></pre>
+              <button type="button" class="button button--secondary" data-copy={`cfg-${client.id}`}>
+                Copy config
+              </button>
+            </details>
+          )}
+          <p class="meta" style="margin-top:0.75rem;">{client.note}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section-block" aria-labelledby="tools-title">
+    <h2 id="tools-title">{MCP_TOOLS.length} read-only MCP tools</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Tool</th>
+            <th scope="col">Title</th>
+            <th scope="col">Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          {MCP_TOOLS.map((tool) => (
+            <tr data-mcp-tool={tool.name}>
+              <td><code>{tool.name}</code></td>
+              <td>{tool.title}</td>
+              <td>{tool.description}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel panel--tint" aria-labelledby="discovery-title">
+    <h2 id="discovery-title">Machine discovery and open data</h2>
+    <ul>
+      <li><a href="/.well-known/api-catalog">/.well-known/api-catalog</a> (RFC 9727 linkset)</li>
+      <li><a href="/.well-known/mcp/server-card.json">/.well-known/mcp/server-card.json</a> (SEP-2127 server card)</li>
+      <li><a href="/.well-known/ai-catalog.json">/.well-known/ai-catalog.json</a> (AI Catalog 0.9)</li>
+      <li><a href="/llms.txt">/llms.txt</a> and <a href="/index.md">/index.md</a> (Markdown twin)</li>
+      <li><a href="/data/index.json">/data/index.json</a> (SHA-256 open data manifest)</li>
+    </ul>
+  </section>
+
+  <p class="visually-hidden" role="status" data-copy-status></p>
+  <script is:inline src="/js/copy.js" defer></script>
+</Base>

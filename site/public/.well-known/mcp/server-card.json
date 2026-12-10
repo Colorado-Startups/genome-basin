@@ -1,0 +1,13 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "io.github.Colorado-Startups/genome-basin",
+  "title": "Genome Basin",
+  "description": "Read-only MCP server for Genome Basin, Colorado's Fitzsimons and CU Anschutz life sciences corridor.",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://genomebasin.co/mcp"
+    }
+  ]
+}

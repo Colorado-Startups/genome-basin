@@ -1,0 +1,75 @@
+---
+import Base from "../../layouts/Base.astro";
+import StartupsEmptyState from "../../components/StartupsEmptyState.astro";
+import { ANCHOR_KINDS, ANCHOR_KIND_LABELS, getRegionModel } from "../../lib/region";
+
+const model = getRegionModel();
+const { region, anchorsData, orgsData } = model;
+---
+<Base
+  title="Directory | Genome Basin"
+  description={`Verified startups (${region.counts.startups}), non-investor resources (${region.counts.resources}), and ${anchorsData.anchors.length} verified anchors in Genome Basin.`}
+>
+  <h1>Directory</h1>
+  <p>
+    Live counts from <code>data/cs-regions.json</code>: <strong>{region.counts.startups}</strong> startups,{" "}
+    <strong>{region.counts.investors}</strong> investors, <strong>{region.counts.events}</strong> upcoming events, and{" "}
+    <strong>{region.counts.resources}</strong> non-investor resources.
+  </p>
+
+  <StartupsEmptyState
+    startupsCount={region.counts.startups}
+    startups={orgsData.startups}
+    submitUrl={orgsData.nominateUrls.submit}
+    leaderboardUrl={orgsData.nominateUrls.leaderboard}
+  />
+
+  <section class="section-block" aria-labelledby="cs-resources-title">
+    <h2 id="cs-resources-title">Colorado Startups non-investor resources ({orgsData.resources.length})</h2>
+    <p>
+      Listed under <code>resources</code> in <code>data/cs-regions.json</code>.
+    </p>
+    <ul class="card-grid" role="list">
+      {orgsData.resources.map((res) => (
+        <li class="panel panel--tint">
+          <p class="badge badge--ink">{res.type} | {res.stage}</p>
+          <h3><a href={res.url} rel="noopener">{res.name}</a></h3>
+          <p class="meta">{res.city} | Read {res.read}</p>
+          <p>{res.description}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section-block" aria-labelledby="all-anchors-title">
+    <h2 id="all-anchors-title">All {anchorsData.anchors.length} verified corridor anchors</h2>
+    <div class="filter-row" role="group" aria-label="Filter anchors by category">
+      <button type="button" class="filter-btn" data-anchor-filter="all" aria-pressed="true">
+        All ({anchorsData.anchors.length})
+      </button>
+      {ANCHOR_KINDS.map((kind) => {
+        const count = anchorsData.anchors.filter((a) => a.kind === kind).length;
+        return (
+          <button type="button" class="filter-btn" data-anchor-filter={kind} aria-pressed="false">
+            {ANCHOR_KIND_LABELS[kind]} ({count})
+          </button>
+        );
+      })}
+    </div>
+    <p class="visually-hidden" role="status" data-filter-status></p>
+    <ul class="card-grid" role="list">
+      {anchorsData.anchors.map((anchor) => (
+        <li class="panel" data-anchor-kind={anchor.kind}>
+          <p class="badge badge--ink">{ANCHOR_KIND_LABELS[anchor.kind]}</p>
+          <h3><a href={anchor.url} rel="noopener">{anchor.name}</a></h3>
+          <p class="meta">{anchor.city} | {anchor.area}</p>
+          <p>{anchor.fact.text}</p>
+          <p class="meta">
+            Source: <a href={anchor.fact.sourceUrl} rel="noopener">{anchor.fact.sourceTitle}</a> (read {anchor.fact.read})
+          </p>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <script is:inline src="/js/directory-filter.js" defer></script>
+</Base>

@@ -1,0 +1,25 @@
+---
+import { CORRIDOR_LABEL, LEGACY_DOMAIN, getRegionModel } from "../lib/region";
+
+const { region } = getRegionModel();
+---
+<footer>
+  <div class="wrap site-footer">
+    <p>
+      <strong>Genome Basin</strong> ({CORRIDOR_LABEL}) is a{" "}
+      <a href="https://coloradostartups.org/regions/genome-basin/">Colorado Startups</a>{" "}
+      regional hub. Legacy domain <code>{LEGACY_DOMAIN}</code> redirects here (HTTP/2 301).
+    </p>
+    <ul class="footer-links">
+      <li><a href={region.repoUrl}>Source on GitHub</a></li>
+      <li><a href={region.boardUrl}>Project Board #24</a></li>
+      <li><a href="/data/index.json">Open Data Manifest</a></li>
+      <li><a href="/llms.txt">llms.txt</a></li>
+      <li><a href="/ai/">MCP Server (/mcp)</a></li>
+      <li><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 License</a></li>
+    </ul>
+    <p>
+      Region artwork derived from public-domain USFWS photo by Stephanie Raine (Wikimedia Commons). No cookies. No tracking.
+    </p>
+  </div>
+</footer>
