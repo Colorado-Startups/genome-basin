@@ -1,0 +1,49 @@
+{
+  "region": "genome-basin",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "updated": "2026-12-10",
+  "honestyNotice": "0 verified startups currently exist in Genome Basin. Listings are never fabricated; verified startups appear once added upstream to Colorado Startups.",
+  "nominateUrls": {
+    "submit": "https://coloradostartups.org/submit/",
+    "leaderboard": "https://coloradostartups.org/leaderboard/"
+  },
+  "startups": [],
+  "resources": [
+    {
+      "id": "cu-innovations",
+      "name": "CU Innovations",
+      "type": "university",
+      "stage": "idea",
+      "substage": "educate",
+      "city": "Aurora",
+      "url": "https://innovations.cuanschutz.edu",
+      "description": "The technology transfer office of the CU Anschutz Medical Campus. Helps researchers turn health science discoveries into companies.",
+      "sourceUrl": "https://coloradostartups.org/data/resources.json",
+      "read": "2026-12-09"
+    },
+    {
+      "id": "fitzsimons-innovation-community",
+      "name": "Fitzsimons Innovation Community",
+      "type": "incubator",
+      "stage": "launch",
+      "substage": "develop",
+      "city": "Aurora",
+      "url": "https://www.fitzsimonsinnovation.com",
+      "description": "A 184-acre health and life sciences campus in Aurora with lab space, manufacturing, and community for companies growing out of CU Anschutz.",
+      "sourceUrl": "https://coloradostartups.org/data/resources.json",
+      "read": "2026-12-09"
+    },
+    {
+      "id": "gates-biomanufacturing-facility",
+      "name": "Gates Biomanufacturing Facility",
+      "type": "tool",
+      "stage": "launch",
+      "substage": "service-providers",
+      "city": "Aurora",
+      "url": "https://www.gatesbiomanufacturing.com",
+      "description": "A good manufacturing practice facility on the CU Anschutz campus that manufactures cell and gene therapies for early clinical trials.",
+      "sourceUrl": "https://coloradostartups.org/data/resources.json",
+      "read": "2026-12-09"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+---
+import Base from "../../layouts/Base.astro";
+import { CORRIDOR_LABEL, LEGACY_DOMAIN, SITE_URL, getRegionModel } from "../../lib/region";
+
+const { region, orgsData, rankBadge, footprintLine } = getRegionModel();
+---
+<Base
+  title="About | Genome Basin"
+  description="About Genome Basin, the Aurora / Fitzsimons and central Denver life sciences regional hub of Colorado Startups."
+>
+  <h1>About Genome Basin</h1>
+  <p>
+    {region.summary}
+  </p>
+
+  <section class="section-block panel" aria-labelledby="facts-title">
+    <h2 id="facts-title">Regional profile</h2>
+    <dl class="stat-grid">
+      <div class="stat-card">
+        <dt>Corridor</dt>
+        <dd style="font-size:1.25rem;">{CORRIDOR_LABEL}</dd>
+      </div>
+      <div class="stat-card">
+        <dt>Activity Rank</dt>
+        <dd style="font-size:1.25rem;">{rankBadge}</dd>
+      </div>
+      <div class="stat-card">
+        <dt>Footprint</dt>
+        <dd style="font-size:1.25rem;">{footprintLine}</dd>
+      </div>
+      <div class="stat-card">
+        <dt>Primary Domain</dt>
+        <dd style="font-size:1.25rem;">genomebasin.co</dd>
+      </div>
+    </dl>
+    <p>
+      <strong>Core cities:</strong> {region.cities.join(", ")}. <strong>Nearby:</strong> {region.nearby.join(", ")}.
+    </p>
+    <p>
+      <strong>Legacy domain:</strong> <code>{LEGACY_DOMAIN}</code> issues an HTTP/2 301 redirect to <a href={SITE_URL}>{SITE_URL}</a>.
+    </p>
+  </section>
+
+  <section class="section-block" aria-labelledby="contribute-title">
+    <h2 id="contribute-title">Contribute or nominate</h2>
+    <p>
+      Genome Basin builds from public domain research and the Colorado Startups open registry. Help grow the verified startup count in Aurora, Glendale, Cherry Hills Village, and central Denver:
+    </p>
+    <div class="btn-row">
+      <a class="button" href={orgsData.nominateUrls.submit}>Submit a startup</a>
+      <a class="button button--secondary" href={orgsData.nominateUrls.leaderboard}>Nominate on Leaderboard</a>
+      <a class="button button--secondary" href={region.repoUrl}>Contribute on GitHub</a>
+    </div>
+  </section>
+
+  <section class="section-block" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">Privacy, accessibility, and licensing</h2>
+    <ul>
+      <li><strong>No tracking:</strong> This site sets zero cookies and loads zero third-party analytics or ad scripts.</li>
+      <li><strong>Accessibility:</strong> Built with light-only high-contrast Prism tokens (<code>#001970</code> navy text, <code>#067272</code> Hanging Lake ink, <code>#14DFE0</code> accent), keyboard skip links, 44 px minimum touch targets, and reduced-motion support.</li>
+      <li><strong>License:</strong> Original Genome Basin content is dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. Upstream Colorado Startups data is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+    </ul>
+  </section>
+</Base>

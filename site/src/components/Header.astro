@@ -1,0 +1,26 @@
+---
+import { NAV_PAGES } from "../lib/twins";
+
+const currentPath = Astro.url.pathname.replace(/\/?$/, "/");
+---
+<header>
+  <div class="wrap site-header">
+    <a class="brand" href="/">
+      <img
+        class="crest"
+        src="/art/genome-basin-512.png"
+        width="56"
+        height="56"
+        alt="Genome Basin crest"
+      />
+      <span>Genome Basin</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      {NAV_PAGES.map((item) => (
+        <a href={item.href} aria-current={currentPath === item.href ? "page" : undefined}>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>

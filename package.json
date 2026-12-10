@@ -1,0 +1,22 @@
+{
+  "name": "genome-basin",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "workspaces": [
+    "site"
+  ],
+  "scripts": {
+    "dev": "npm run -w @genome-basin/site dev",
+    "build": "npm run -w @genome-basin/site build",
+    "check": "npm run -w @genome-basin/site check",
+    "test": "npm run -w @genome-basin/site test"
+  },
+  "allowScripts": {
+    "fsevents": false,
+    "esbuild@0.28.2": true,
+    "workerd@1.20261207.1": true
+  }
+}

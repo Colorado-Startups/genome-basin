@@ -1,0 +1,32 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://genomebasin.co/.well-known/api-catalog",
+      "item": [
+        { "href": "https://genomebasin.co/mcp" },
+        { "href": "https://genomebasin.co/data/index.json", "type": "application/json" },
+        { "href": "https://genomebasin.co/data/cs-regions.json", "type": "application/json" },
+        { "href": "https://genomebasin.co/data/anchors.json", "type": "application/json" },
+        { "href": "https://genomebasin.co/data/orgs.json", "type": "application/json" }
+      ],
+      "service-doc": [
+        { "href": "https://genomebasin.co/llms.txt", "type": "text/plain" },
+        { "href": "https://genomebasin.co/index.md", "type": "text/markdown" }
+      ],
+      "service-desc": [
+        { "href": "https://genomebasin.co/.well-known/mcp/server-card.json", "type": "application/mcp-server-card+json" },
+        { "href": "https://genomebasin.co/.well-known/ai-catalog.json", "type": "application/ai-catalog+json" }
+      ]
+    },
+    {
+      "anchor": "https://genomebasin.co/mcp",
+      "service-doc": [
+        { "href": "https://genomebasin.co/ai/", "type": "text/html" },
+        { "href": "https://genomebasin.co/llms.txt", "type": "text/plain" }
+      ],
+      "service-desc": [
+        { "href": "https://genomebasin.co/.well-known/mcp/server-card.json", "type": "application/mcp-server-card+json" }
+      ]
+    }
+  ]
+}

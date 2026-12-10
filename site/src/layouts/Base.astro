@@ -1,0 +1,30 @@
+---
+import "../styles/base.css";
+import { Font } from "astro:assets";
+import HeadMeta from "../components/HeadMeta.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+export interface Props {
+  title: string;
+  description: string;
+  jsonld?: Record<string, unknown>[];
+}
+
+const { title, description, jsonld = [] } = Astro.props;
+---
+<html lang="en" data-region="genome-basin">
+  <head>
+    <HeadMeta title={title} description={description} jsonld={jsonld} />
+    <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-body" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
