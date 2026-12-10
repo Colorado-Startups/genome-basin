@@ -75,6 +75,9 @@ describe("Built static HTML routes, honesty rules, 7-app /ai/, and axe a11y", ()
     expect(antigravity).toContain("agy mcp add --type http genome-basin https://genomebasin.co/mcp");
     expect(antigravity).toContain("~/.gemini/config/mcp_config.json");
     expect(antigravity).toContain('"serverUrl": "https://genomebasin.co/mcp"');
+
+    const devin = doc.querySelector('[data-client="devin"]')?.textContent ?? "";
+    expect(devin).toContain("~/.config/devin/mcp_config.json");
   });
 
   it("ships zero executable inline scripts across all HTML routes (CSP script-src 'self')", () => {

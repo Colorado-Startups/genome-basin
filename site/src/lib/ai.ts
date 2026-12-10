@@ -121,7 +121,7 @@ export const AI_CLIENTS: readonly AiClientCard[] = [
     name: "Devin Desktop",
     effort: "One command or config",
     command: `devin mcp add -s user ${SERVER_SLUG} ${MCP_ENDPOINT}`,
-    configPath: "mcp.json",
+    configPath: "~/.config/devin/mcp_config.json",
     configJson: JSON.stringify(
       {
         mcpServers: {

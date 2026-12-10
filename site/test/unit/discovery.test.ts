@@ -80,6 +80,7 @@ describe("Discovery files, wrangler.jsonc, headers, and zero dashes", () => {
     expect(twins.has("/index.md")).toBe(true);
     expect(twins.get("/index.md")).toContain("0 verified startups");
     expect(twins.get("/ai/index.md")).toContain("agy mcp add --type http genome-basin https://genomebasin.co/mcp");
+    expect(twins.get("/ai/index.md")).toContain("~/.config/devin/mcp_config.json");
 
     const base = getRegionModel();
     const populatedTwins = buildTwins({

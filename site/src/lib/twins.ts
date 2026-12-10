@@ -130,7 +130,7 @@ export function buildTwins(model: GenomeBasinModel = getRegionModel()): Map<stri
     "",
     ...orgs.resources.map((res) => `- [${res.name}](${res.url}) (${res.city}, ${res.type}): ${res.description}`),
     "",
-    "## All 9 verified anchors",
+    `## All ${anchors.length} verified anchors`,
     "",
     ...anchors.map((a) => `- [${a.name}](${a.url}) (${ANCHOR_KIND_LABELS[a.kind]}, ${a.city}): ${a.fact.text} (Read ${a.fact.read})`),
     "",
@@ -174,7 +174,10 @@ export function buildTwins(model: GenomeBasinModel = getRegionModel()): Map<stri
     "",
     "## Supported clients",
     "",
-    ...AI_CLIENTS.map((c) => `- **${c.name}**: ${c.command ?? c.steps?.join(" ")}`),
+    ...AI_CLIENTS.map(
+      (c) =>
+        `- **${c.name}**: ${c.command ?? c.steps?.join(" ")}${c.configPath ? ` (config: \`${c.configPath}\`)` : ""}`,
+    ),
     "",
     "## 10 read-only MCP tools",
     "",
