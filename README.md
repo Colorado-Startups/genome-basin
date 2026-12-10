@@ -1,0 +1,44 @@
+# Genome Basin
+
+<img src="https://raw.githubusercontent.com/Colorado-Startups/brand/v5.0.0-rc.2/dist/crests/genome-basin-512.png" alt="Genome Basin crest" width="72">
+
+The [Colorado Startups](https://coloradostartups.org) region spanning Fitzsimons Innovation Community and CU Anschutz west toward central Denver. Core cities are **Glendale** and **Cherry Hills Village**, with **Aurora**, **Sheridan**, and **Commerce City** nearby.
+
+[![Map of Genome Basin](https://coloradostartups.org/maps/genome-basin.svg)](https://coloradostartups.org/regions/genome-basin/)
+
+## Overview
+
+| Metric | Value |
+| --- | --- |
+| Primary site | [genomebasin.co](https://genomebasin.co) (`biosciencebasin.co` 301-redirects here) |
+| MCP endpoint | [`genomebasin.co/mcp`](https://genomebasin.co/mcp) |
+| Project board | [Board #24](https://github.com/orgs/Colorado-Startups/projects/24) |
+| Region directory | [coloradostartups.org/regions/genome-basin/](https://coloradostartups.org/regions/genome-basin/) |
+| Footprint | 80 sq mi / 0.84x Silicon Valley |
+| Core cities | Glendale, Cherry Hills Village (nearby: Aurora, Sheridan, Commerce City) |
+| Anchor corridor | Fitzsimons Innovation Community / CU Anschutz west toward central Denver |
+| License | [CC0-1.0](LICENSE) |
+
+## Data and publishing flow
+
+```mermaid
+flowchart LR
+  CS["coloradostartups.org"] --> Sync["sync-cs-data.yml"]
+  Sync --> Repo["Colorado-Startups/genome-basin"]
+  Repo --> Site["genomebasin.co"]
+  Repo --> MCP["genomebasin.co/mcp"]
+```
+
+## Contributing and governance
+
+| File | Purpose |
+| --- | --- |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Branching, `git commit -s` sign-off, source rules, and PR review |
+| [SUPPORT.md](SUPPORT.md) | Where to send questions, ideas, corrections, and site bugs |
+| [SECURITY.md](SECURITY.md) | Private vulnerability reporting and repository security posture |
+| [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | Contributor Covenant 3.0 community standards |
+| [AGENTS.md](AGENTS.md) | Instructions for coding agents working in this repository |
+
+## License
+
+Everything written by Colorado Startups in this repository is dedicated to the public domain under [CC0 1.0 Universal](LICENSE). `CODE_OF_CONDUCT.md` is adapted from [Contributor Covenant 3.0](https://www.contributor-covenant.org/version/3/0/) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

@@ -1,0 +1,29 @@
+name: Fact correction
+description: A regional or organisation fact is wrong, out of date, or now verifiable.
+title: "[fact] "
+labels: ["data", "diligence"]
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this when a fact about Genome Basin, Fitzsimons Innovation Community, CU Anschutz, or a listed organisation should be updated or corrected.
+  - type: input
+    id: location
+    attributes:
+      label: Page or file
+      description: The URL on genomebasin.co or path in the repository.
+      placeholder: https://genomebasin.co/
+    validations: { required: true }
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Primary source and evidence
+      description: Public https URL, publisher, read date, and enough detail for a reviewer to verify.
+    validations: { required: true }
+  - type: textarea
+    id: correction
+    attributes:
+      label: Proposed correction
+      description: What should replace the current statement.
+    validations: { required: true }

@@ -1,0 +1,32 @@
+title: "Idea: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One idea per discussion. A maintainer turns an accepted idea into an issue on Board #24.
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What would change in the regional directory, site (`genomebasin.co`), `/mcp`, or tooling?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it makes Genome Basin better
+      description: Who it helps, or which gap or inaccuracy it addresses.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Public links or citations for any fact the idea depends on. Leave blank if there are none yet.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you post
+      options:
+        - label: I searched Discussions and issues for this idea.
+          required: true
