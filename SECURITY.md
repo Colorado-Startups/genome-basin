@@ -32,4 +32,4 @@ Genome Basin is public documentation, regional data, and the static site and `/m
 
 ## Secrets
 
-No repository secrets are required. `sync-cs-data.yml` uses the scoped `GITHUB_TOKEN` only to open pull requests updating `data/cs-regions.json`.
+No repository secrets are required. `sync-cs-data.yml` uses the scoped `GITHUB_TOKEN` (`contents: read` and `issues: write` on the `sync` job only) to compare `https://coloradostartups.org/data/regions.json` against `data/cs-regions.json` and open one deduplicated handoff issue when upstream data changes.
