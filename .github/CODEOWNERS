@@ -1,0 +1,9 @@
+# Code owners for Genome Basin.
+#
+# GitHub requests a review from the owner on every pull request that touches
+# these paths. Required status checks are ci / ci-ok and DCO.
+
+* @paul-co-startups
+
+/.github/     @paul-co-startups
+/SECURITY.md  @paul-co-startups

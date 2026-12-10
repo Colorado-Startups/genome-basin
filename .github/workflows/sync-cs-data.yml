@@ -1,0 +1,57 @@
+name: sync-cs-data
+
+on:
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Fetch regions.json from coloradostartups.org
+        run: |
+          mkdir -p data
+          curl -fsSL "https://coloradostartups.org/data/regions.json" \
+            | python3 -c 'import json, sys; data = json.load(sys.stdin); json.dump(data, sys.stdout, indent=2); sys.stdout.write("\n")' \
+            > data/cs-regions.json
+
+      - name: Open pull request if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain data/cs-regions.json)" ]; then
+            echo "data/cs-regions.json is up to date."
+            exit 0
+          fi
+
+          open_count="$(gh pr list --search 'in:title "chore(data): sync coloradostartups.org regions"' --state open --json number --jq length)"
+          if [ "$open_count" -gt 0 ]; then
+            echo "An open sync PR already exists; skipping."
+            exit 0
+          fi
+
+          branch="chore/sync-cs-data-$(date -u +%Y%m%d-%H%M%S)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add data/cs-regions.json
+          git commit -s -m "chore(data): sync coloradostartups.org regions"
+          gh auth setup-git
+          git push -u origin "$branch"
+          gh pr create \
+            --title "chore(data): sync coloradostartups.org regions" \
+            --body "Automated sync of \`data/cs-regions.json\` from \`https://coloradostartups.org/data/regions.json\`." \
+            --base main \
+            --head "$branch"

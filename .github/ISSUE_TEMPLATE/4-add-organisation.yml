@@ -1,0 +1,65 @@
+name: Add your organisation
+description: Put a research institute, hospital, incubator, university, company, or startup on the Genome Basin map.
+title: "[org] "
+labels: ["data"]
+type: Task
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Each organisation on genomebasin.co needs one public source that says what it does and where it operates.
+  - type: input
+    id: name
+    attributes:
+      label: Organisation name
+      placeholder: Example BioLabs
+    validations: { required: true }
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Research campuses and hospitals
+        - Universities and institutions
+        - Incubators and accelerators
+        - Companies and startups
+    validations: { required: true }
+  - type: dropdown
+    id: city
+    attributes:
+      label: City or area
+      options:
+        - Glendale
+        - Cherry Hills Village
+        - Aurora
+        - Sheridan
+        - Commerce City
+        - Denver
+        - Fitzsimons / CU Anschutz
+        - Other (say which in the fact below)
+    validations: { required: true }
+  - type: input
+    id: website
+    attributes:
+      label: Website
+      placeholder: https://example.com
+    validations: { required: true }
+  - type: input
+    id: source-url
+    attributes:
+      label: Primary source URL
+      description: A public page that states the fact below. The organisation's own site is fine.
+      placeholder: https://example.com/about
+    validations: { required: true }
+  - type: input
+    id: fact
+    attributes:
+      label: One-line fact from that source
+      description: One sentence the source supports, in your own words.
+    validations: { required: true }
+  - type: input
+    id: read-date
+    attributes:
+      label: Date you read the source
+      placeholder: "2026-12-10"
+    validations: { required: true }

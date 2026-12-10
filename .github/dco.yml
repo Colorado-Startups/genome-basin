@@ -1,0 +1,4 @@
+# DCO app (dcoapp): a commit authored by a member of the Colorado-Startups org and verified by GitHub (signed) skips
+# the Signed-off-by line; every outside contributor still signs off. The app reads this file from the default branch.
+require:
+  members: false
