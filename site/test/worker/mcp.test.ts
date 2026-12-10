@@ -126,6 +126,9 @@ describe("Stateless Streamable HTTP /mcp Worker", () => {
     const region = await call("get_region");
     expect(region.payload.rankBadge).toBe("#6 of 6");
     expect(region.payload.legacyDomain).toBe("biosciencebasin.co");
+    expect((region.payload.geography as { areaSqMi: number; vsSiliconValley: number; roads: string[] }).areaSqMi).toBe(89);
+    expect((region.payload.geography as { areaSqMi: number; vsSiliconValley: number; roads: string[] }).vsSiliconValley).toBe(0.94);
+    expect((region.payload.geography as { areaSqMi: number; vsSiliconValley: number; roads: string[] }).roads).toHaveLength(9);
 
     const counts = await call("get_counts");
     expect(counts.payload.counts).toEqual({ startups: 0, investors: 0, events: 0, resources: 3 });

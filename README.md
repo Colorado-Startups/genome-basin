@@ -14,7 +14,7 @@ The [Colorado Startups](https://coloradostartups.org) region spanning Fitzsimons
 | MCP endpoint | [`genomebasin.co/mcp`](https://genomebasin.co/mcp) |
 | Project board | [Board #24](https://github.com/orgs/Colorado-Startups/projects/24) |
 | Region directory | [coloradostartups.org/regions/genome-basin/](https://coloradostartups.org/regions/genome-basin/) |
-| Footprint | 82 sq mi / 0.86x Silicon Valley |
+| Footprint | 89 sq mi / 0.94x Silicon Valley |
 | Core cities | Aurora, Glendale, Cherry Hills Village (nearby: Sheridan, Commerce City) |
 | Anchor corridor | Fitzsimons Innovation Community / CU Anschutz west toward central Denver |
 | License | [CC0-1.0](LICENSE) |
