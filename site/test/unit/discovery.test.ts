@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { ROBOTS_TXT } from "../../src/pages/robots.txt";
-import { DATA_DIR } from "../../src/lib/region";
+import { DATA_DIR, getRegionModel } from "../../src/lib/region";
 import { buildLlmsTxt, buildTwins } from "../../src/lib/twins";
 
 const REPO_ROOT = resolve(DATA_DIR, "..");
@@ -80,6 +80,29 @@ describe("Discovery files, wrangler.jsonc, headers, and zero dashes", () => {
     expect(twins.has("/index.md")).toBe(true);
     expect(twins.get("/index.md")).toContain("0 verified startups");
     expect(twins.get("/ai/index.md")).toContain("agy mcp add --type http genome-basin https://genomebasin.co/mcp");
+
+    const base = getRegionModel();
+    const populatedTwins = buildTwins({
+      ...base,
+      region: { ...base.region, counts: { ...base.region.counts, startups: 1 } },
+      orgsData: {
+        ...base.orgsData,
+        startups: [
+          {
+            id: "demo-bio",
+            name: "Demo Bio",
+            url: "https://example.org/demo-bio",
+            city: "Aurora",
+            summary: "Cell therapy developer.",
+          },
+        ],
+      },
+    });
+    for (const twinKey of ["/index.md", "/directory/index.md"]) {
+      const md = populatedTwins.get(twinKey) ?? "";
+      expect(md, `${twinKey} should list verified startups`).toContain("[Demo Bio](https://example.org/demo-bio) (Aurora): Cell therapy developer.");
+      expect(md, `${twinKey} should omit empty-state notice when startups exist`).not.toContain(base.orgsData.honestyNotice);
+    }
   });
 
   it("keeps worker/mcp.ts and its local import graph free of node:fs and region.ts", () => {

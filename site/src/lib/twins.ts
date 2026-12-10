@@ -1,5 +1,5 @@
 import { AI_CLIENTS, MCP_ENDPOINT, MCP_TOOLS } from "./ai";
-import { ANCHOR_KIND_LABELS, CORRIDOR_LABEL, LEGACY_DOMAIN, SITE_URL, getRegionModel } from "./region";
+import { ANCHOR_KIND_LABELS, CORRIDOR_LABEL, LEGACY_DOMAIN, SITE_URL, getRegionModel, type GenomeBasinModel, type OrgsFile } from "./region";
 
 export const NAV_PAGES = [
   { href: "/", label: "Home" },
@@ -49,8 +49,25 @@ export function buildLlmsTxt(): string {
   ].join("\n");
 }
 
-export function buildTwins(): Map<string, string> {
-  const model = getRegionModel();
+function startupSection(orgs: OrgsFile, heading: string): string[] {
+  const rows =
+    orgs.startups.length > 0
+      ? orgs.startups.map(
+          (s) => `- [${s.name}](${s.url})${s.city ? ` (${s.city})` : ""}${s.summary ? `: ${s.summary}` : ""}`,
+        )
+      : [orgs.honestyNotice];
+  return [
+    heading,
+    "",
+    ...rows,
+    "",
+    `- Submit a startup: ${orgs.nominateUrls.submit}`,
+    `- Nominate on Leaderboard: ${orgs.nominateUrls.leaderboard}`,
+    "",
+  ];
+}
+
+export function buildTwins(model: GenomeBasinModel = getRegionModel()): Map<string, string> {
   const r = model.region;
   const anchors = model.anchorsData.anchors;
   const orgs = model.orgsData;
@@ -81,13 +98,7 @@ export function buildTwins(): Map<string, string> {
     `- 4-way counts: ${r.counts.startups} Startups, ${r.counts.investors} Investors, ${r.counts.events} Events, ${r.counts.resources} Non-Investor Resources`,
     `- Legacy domain: ${LEGACY_DOMAIN} redirects (HTTP 301) to ${SITE_URL}`,
     "",
-    "## Startups status (honesty policy)",
-    "",
-    orgs.honestyNotice,
-    "",
-    `- Submit a startup: ${orgs.nominateUrls.submit}`,
-    `- Startup Leaderboard: ${orgs.nominateUrls.leaderboard}`,
-    "",
+    ...startupSection(orgs, orgs.startups.length > 0 ? "## Verified startups" : "## Startups status (honesty policy)"),
     "## Verified anchors",
     "",
     ...anchors.map((a) => `- [${a.name}](${a.url}) (${ANCHOR_KIND_LABELS[a.kind]}, ${a.city}): ${a.summary}`),
@@ -114,15 +125,7 @@ export function buildTwins(): Map<string, string> {
     "",
     `> ${r.counts.startups} verified startups, ${r.counts.investors} investors, ${r.counts.events} upcoming events, ${r.counts.resources} non-investor resources, and ${anchors.length} verified institutional anchors.`,
     "",
-    "## Startups",
-    "",
-    ...(orgs.startups.length > 0
-      ? orgs.startups.map((s) => `- [${s.name}](${s.url})${s.city ? ` (${s.city})` : ""}${s.summary ? `: ${s.summary}` : ""}`)
-      : [orgs.honestyNotice]),
-    "",
-    `- Submit a startup: ${orgs.nominateUrls.submit}`,
-    `- Nominate on Leaderboard: ${orgs.nominateUrls.leaderboard}`,
-    "",
+    ...startupSection(orgs, "## Startups"),
     "## Non-investor resources (Colorado Startups)",
     "",
     ...orgs.resources.map((res) => `- [${res.name}](${res.url}) (${res.city}, ${res.type}): ${res.description}`),
