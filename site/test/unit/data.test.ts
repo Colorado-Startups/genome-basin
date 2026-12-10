@@ -94,7 +94,7 @@ describe("Genome Basin data and dynamic cs-regions.json model", () => {
     }
 
     const ring = model.mapLoop.geometry.coordinates[0]!;
-    // Fitzsimons Innovation Community, CU Innovations, and National Jewish Health sit inside the 89 sq mi corridor polygon.
+    // Fitzsimons Innovation Community, CU Innovations, and National Jewish Health sit inside the 76 sq mi corridor polygon.
     expect(insideRing([-104.840847, 39.747813], ring)).toBe(true);
     expect(insideRing([-104.837587, 39.745191], ring)).toBe(true);
     expect(insideRing([-104.942378, 39.73921], ring)).toBe(true);
