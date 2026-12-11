@@ -46,8 +46,8 @@ describe("Built static HTML routes, honesty rules, 7-app /ai/, and axe a11y", ()
     const doc = parseHtml(html);
 
     expect(doc.querySelector("[data-rank-badge]")?.textContent?.trim()).toBe("#6 of 6");
-    expect(doc.querySelector("[data-footprint]")?.textContent).toContain("76 sq mi");
-    expect(doc.querySelector("[data-footprint]")?.textContent).toContain("0.8x Silicon Valley");
+    expect(doc.querySelector("[data-footprint]")?.textContent).toContain("95 sq mi");
+    expect(doc.querySelector("[data-footprint]")?.textContent).toContain("1x Silicon Valley");
     expect(html).toContain("Aurora, Glendale, Cherry Hills Village");
     expect(doc.querySelector('[data-count="startups"]')?.textContent?.trim()).toBe("0");
     expect(doc.querySelector('[data-count="investors"]')?.textContent?.trim()).toBe("0");

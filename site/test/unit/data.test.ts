@@ -47,7 +47,7 @@ describe("Genome Basin data and dynamic cs-regions.json model", () => {
             nearby: ["Sheridan", "Commerce City"],
             counts: { startups: 2, investors: 1, events: 3, resources: 4 },
             activity: { ...r.activity, rank: 5, score: 10 },
-            geography: { ...r.geography, areaSqMi: 76, vsSiliconValley: 0.8 },
+            geography: { ...r.geography, areaSqMi: 95, vsSiliconValley: 1 },
           }
         : r,
     );
@@ -59,7 +59,7 @@ describe("Genome Basin data and dynamic cs-regions.json model", () => {
       current.mapLoop,
     );
     expect(refreshed.rankBadge).toBe("#5 of 6");
-    expect(refreshed.footprintLine).toBe("76 sq mi / 0.8x Silicon Valley");
+    expect(refreshed.footprintLine).toBe("95 sq mi / 1x Silicon Valley");
     expect(refreshed.region.cities).toEqual(["Aurora", "Glendale", "Cherry Hills Village"]);
     expect(refreshed.region.counts).toEqual({
       startups: 2,
@@ -94,10 +94,11 @@ describe("Genome Basin data and dynamic cs-regions.json model", () => {
     }
 
     const ring = model.mapLoop.geometry.coordinates[0]!;
-    // Fitzsimons Innovation Community, CU Innovations, and National Jewish Health sit inside the 76 sq mi corridor polygon.
+    // Fitzsimons Innovation Community, CU Innovations, National Jewish Health, and Denver Health sit inside the 95 sq mi corridor polygon.
     expect(insideRing([-104.840847, 39.747813], ring)).toBe(true);
     expect(insideRing([-104.837587, 39.745191], ring)).toBe(true);
     expect(insideRing([-104.942378, 39.73921], ring)).toBe(true);
+    expect(insideRing([-104.991209, 39.727328], ring)).toBe(true);
     // Downtown Colorado Springs sits well outside the corridor polygon.
     expect(insideRing([-104.8214, 38.8339], ring)).toBe(false);
     expect(haversineMiles(39.747813, -104.840847, 39.745191, -104.837587)).toBeLessThan(1);
