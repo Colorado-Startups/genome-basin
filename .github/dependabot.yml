@@ -1,4 +1,4 @@
-# Dependabot keeps GitHub Actions and npm packages current with a 14-day cooldown.
+# Dependabot keeps GitHub Actions current with a 14-day cooldown.
 # Every pull request is merged by hand. See SECURITY.md.
 version: 2
 updates:
