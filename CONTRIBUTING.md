@@ -8,7 +8,7 @@ flowchart LR
   K -- red --> C
   K -- green --> R["A maintainer reads the whole diff"]
   R --> M["Squash merge"]
-  M --> W["Workers Builds deploys genomebasin.co"]
+  M --> W["Live site builds from Colorado-Startups/website"]
 ```
 
 Genome Basin is open to everyone. Corrections, primary sources, organisations, tooling fixes, and good questions all count. You do not need to be an engineer to help.
