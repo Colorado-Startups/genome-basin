@@ -11,6 +11,7 @@ The [Colorado Startups](https://coloradostartups.org) region spanning Fitzsimons
 | Metric | Value |
 | --- | --- |
 | Primary site | [genomebasin.co](https://genomebasin.co) (`biosciencebasin.co` 301-redirects here) |
+| Site runtime | Built from [Colorado-Startups/website](https://github.com/Colorado-Startups/website/tree/main/sites/genome-basin) (`@cs/region`) |
 | MCP endpoint | [`genomebasin.co/mcp`](https://genomebasin.co/mcp) |
 | Project board | [Board #24](https://github.com/orgs/Colorado-Startups/projects/24) |
 | Region directory | [coloradostartups.org/regions/genome-basin/](https://coloradostartups.org/regions/genome-basin/) |
@@ -23,10 +24,9 @@ The [Colorado Startups](https://coloradostartups.org) region spanning Fitzsimons
 
 ```mermaid
 flowchart LR
-  CS["coloradostartups.org"] --> Sync["sync-cs-data.yml"]
-  Sync --> Repo["Colorado-Startups/genome-basin"]
-  Repo --> Site["genomebasin.co"]
-  Repo --> MCP["genomebasin.co/mcp"]
+  Repo["Colorado-Startups/genome-basin<br/>Doctrine &amp; data/"] --> Web["Colorado-Startups/website<br/>region/ + sites/genome-basin/"]
+  Hubs["6 Data Hubs + D1"] --> Web
+  Web --> Site["genomebasin.co + /mcp"]
 ```
 
 ## Contributing and governance
