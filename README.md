@@ -1,6 +1,6 @@
 # Genome Basin
 
-<img src="https://raw.githubusercontent.com/Colorado-Startups/brand/v5.0.0-rc.3/dist/crests/genome-basin-512.png" alt="Genome Basin crest" width="72">
+<img src="https://raw.githubusercontent.com/Colorado-Startups/brand/v5.10.0/dist/crests/genome-basin-512.png" alt="Genome Basin crest" width="72">
 
 The [Colorado Startups](https://coloradostartups.org) region spanning Fitzsimons Innovation Community and CU Anschutz in central Aurora west toward Denver. Core cities are **Aurora**, **Glendale**, and **Cherry Hills Village**, with **Sheridan** and **Commerce City** nearby.
 
@@ -13,6 +13,7 @@ The [Colorado Startups](https://coloradostartups.org) region spanning Fitzsimons
 | Primary site | [genomebasin.co](https://genomebasin.co) (`biosciencebasin.co` 301-redirects here) |
 | Site runtime | Built from [Colorado-Startups/website](https://github.com/Colorado-Startups/website/tree/main/sites/genome-basin) (`@cs/region`) |
 | MCP endpoint | [`genomebasin.co/mcp`](https://genomebasin.co/mcp) |
+| Brand & Hero Agents | Pinned to [`Colorado-Startups/brand@v5.10.0`](https://github.com/Colorado-Startups/brand/releases/tag/v5.10.0) (Decision 147). Colorado Startups keepers and Colympus teammates on `genomebasin.co` are Hero Agents powered by AI and run by Colorado Startups, with human review. |
 | Project board | [Board #24](https://github.com/orgs/Colorado-Startups/projects/24) |
 | Region directory | [coloradostartups.org/regions/genome-basin/](https://coloradostartups.org/regions/genome-basin/) |
 | Footprint | 95 sq mi / 1x Silicon Valley |
