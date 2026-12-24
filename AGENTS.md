@@ -7,7 +7,7 @@ Instructions for every coding agent in `Colorado-Startups/genome-basin`. They bi
 | What this repo is | The [Colorado Startups](https://coloradostartups.org) region for Fitzsimons Innovation Community and CU Anschutz west toward central Denver, holding regional substance, geography, and `data/` for `genomebasin.co` (site builds in `Colorado-Startups/website`; `biosciencebasin.co` 301-redirects here) |
 | Geography | Core cities: `Aurora`, `Glendale`, and `Cherry Hills Village`. Nearby: `Sheridan`, `Commerce City`. Footprint: `95 sq mi / 1x Silicon Valley` |
 | Next work | [Project Board #24](https://github.com/orgs/Colorado-Startups/projects/24) |
-| Visual palette | Light-only Prism `#14DFE0` accent and `#001970` navy floor |
+| Visual palette | Light-only Brand v5.10.0 Prism `#14DFE0` accent and `#001970` navy floor (Decision 147: Colorado Startups characters are Hero Agents powered by AI) |
 | Shipping and DCO | Branch off `origin/main`, commit with `git commit -s` (DCO sign-off), push your branch, and open a pull request. Never push to `main` |
 | Required checks | `ci / ci-ok` (`.github/workflows/ci.yml`, calling `SoulCraft-Org/bastion/.github/workflows/ci-standard.yml`) and `DCO` |
 | Site & data | `genomebasin.co` builds from `Colorado-Startups/website` (`region/`); this repo maintains `data/anchors.json`, `data/map-loop.json`, and `data/orgs.json` |
